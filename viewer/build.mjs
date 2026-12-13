@@ -5,4 +5,4 @@ const {outputFiles} = await build({entryPoints:['app.js'],bundle:true,minify:tru
 const page = read('template')
   .replace('MESH_DATA', () => readFileSync('mesh.gz').toString('base64'))
   .replace('APP_JS', () => outputFiles[0].text.replaceAll('</script','<\\/script'));
-writeFileSync('../docs/index.html',page+'\n<!-- '+read('node_modules/three/LICENSE')+' -->');
+writeFileSync('../docs/viewer.html',page+'\n<!-- '+read('node_modules/three/LICENSE')+' -->');

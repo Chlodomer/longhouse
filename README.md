@@ -1,6 +1,6 @@
 # Feddersen Wierde House 12
 
-**[Explore the interactive longhouse](https://chlodomer.github.io/longhouse/)** · [Download the Blender model](https://github.com/Chlodomer/longhouse/raw/refs/heads/main/blender/House%2012.blend) · [Read the archaeological sources](SOURCES.md)
+**[Watch the walkthrough](https://chlodomer.github.io/longhouse/)** · [Explore the interactive longhouse](https://chlodomer.github.io/longhouse/viewer.html) · [Download the Blender model](https://github.com/Chlodomer/longhouse/raw/refs/heads/main/blender/House%2012.blend) · [Read the archaeological sources](SOURCES.md)
 
 What can a surviving floor plan tell us about a roof that has disappeared? This project reconstructs a Roman Iron Age farmhouse on the North Sea coast of Lower Saxony, Germany. Its 22 views let you hold the ground plan steady while comparing different ways to support the roof, vent smoke and divide the interior.
 
@@ -8,7 +8,9 @@ What can a surviving floor plan tell us about a roof that has disappeared? This 
 
 ## A first visit
 
-Open the [viewer](https://chlodomer.github.io/longhouse/) in a recent browser with WebGL 2 enabled. The model loads locally in the browser. You can use it without Blender or a GitHub account.
+The 37-second film enters through a side door and follows the cross passage around a woven screen. At the hearth the view reverses, looking back down the house towards the cattle stalls. Select **Sound off** to hear the score and ambient sounds. The dot on the plan marks the entrance during the approach and tracks the camera inside.
+
+Choose **Explore in 3D** or open the [viewer](https://chlodomer.github.io/longhouse/viewer.html) in a recent browser with WebGL 2 enabled. The model loads locally in the browser. You can use it without Blender or a GitHub account.
 
 1. Choose **Roof off** and **Open wall**. The hearth marks the living end. Beyond the cross passage, two lines of stalls flank a central walkway. This cattle area is the *byre*.
 2. Choose **Plan** and compare **03 Excavated traces** with **04 Floor zones** in the Interpretation menu. Notice which room boundaries become difficult to read when only traces remain.
@@ -82,7 +84,7 @@ Colour identifies an attribution. It does not rank the certainty of the reconstr
 
 ## Using the files
 
-- **Offline viewing** — [download the standalone HTML](https://github.com/Chlodomer/longhouse/raw/refs/heads/main/docs/index.html) and open it in a browser. The geometry and viewer library are embedded. External references require a connection.
+- **Offline viewing** — [download the standalone HTML](https://github.com/Chlodomer/longhouse/raw/refs/heads/main/docs/viewer.html) and open it in a browser. The geometry and viewer library are embedded. External references require a connection.
 - **Editing in Blender** — open [House 12.blend](blender/House%2012.blend) in Blender 5.3, the version used for this project. The scene selector and the Natural and Scholar colours workspaces function without scripts. Scenes share objects, so editing a shared beam can change multiple views. Save a working copy first.
 - **Optional controls** — review [House controls.py](blender/House%20controls.py) before running it. The macOS launcher expects Blender in Applications. Keep all three files in the same folder. On other systems, run the command below with Blender on your executable path. In the 3D viewport press **N** and select **House 12**.
 
@@ -92,7 +94,7 @@ blender "blender/House 12.blend" --python "blender/House controls.py"
 
 ## Rebuilding the viewer
 
-The published file is [docs/index.html](docs/index.html). The editable viewer lives in [viewer](viewer/). It uses Three.js for rendering and esbuild for bundling. The checked-in geometry means web-only changes need Node.js and npm, with no Blender export step.
+The standalone viewer is [docs/viewer.html](docs/viewer.html). The editable viewer lives in [viewer](viewer/). It uses Three.js for rendering and esbuild for bundling. The checked-in geometry means web-only changes need Node.js and npm, with no Blender export step.
 
 ```sh
 git clone https://github.com/Chlodomer/longhouse.git
@@ -101,7 +103,7 @@ npm ci
 npm run build
 ```
 
-Open the generated HTML directly or serve it locally with `python3 -m http.server 8000 --directory ../docs` and visit [localhost:8000](http://localhost:8000/).
+Open the generated HTML directly or serve it locally with `python3 -m http.server 8000 --directory ../docs` and visit [the local viewer](http://localhost:8000/viewer.html).
 
 ### Updating the geometry
 
@@ -120,7 +122,13 @@ Preserve the numbered scene names, object-code prefixes, collection names and th
 
 Check that all 22 scenes load, labels stay attached while orbiting, the roof and wall controls work, and resetting after an exploded view returns to the complete exterior. Compare the plan and byre view with figures 47.1 and 3 before changing evidence-based positions.
 
-GitHub Pages serves **main → /docs**. Commit the rebuilt HTML alongside any source changes. Only the viewer is served as the site. The repository also contains the editable Blender files and preview images.
+GitHub Pages serves **main → /docs**. Commit the rebuilt HTML alongside any source changes. The film opens at [docs/index.html](docs/index.html). Rebuilding the viewer leaves this page intact. The repository also contains the editable Blender files and preview images.
+
+## About the film
+
+The [film source](film/) reads scene 01 from the same geometry as the viewer. It replaces the display platform with ground and procedural grass. The sunlight, surface textures, straw and flickering hearth illustrate a possible atmosphere. The moving dot uses a simplified drawing of the plan. The original folk-inspired music, wind, wood and hearth sounds were generated with ElevenLabs. The soundtrack is a modern interpretation.
+
+The renderer uses Apple silicon with hardware ray tracing, the macOS command line tools, Python with NumPy, and FFmpeg. From the film directory, run `bash movie.sh /path/to/work` to produce the silent picture. For a new mix, place your own music.mp3, wind.mp3, hearth.mp3 and wood.mp3 in the work directory, then run `bash mix.sh /path/to/work` followed by `bash encode.sh /path/to/work`. The latter writes a full-quality movie next to the repository and a looping web copy in docs. The public movie already contains the mixed audio.
 
 ## Research contributions and credits
 
